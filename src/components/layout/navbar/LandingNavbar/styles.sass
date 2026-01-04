@@ -1,0 +1,230 @@
+:root
+  --navbar-bg: linear-gradient(to right, #151525, #13172a)
+  --dev-color: #c96bf3
+  --theme-toggle-bg: #272c51
+  --theme-toggle-bg-hover: #2b315d
+
+.navbar
+  position: fixed
+  top: 0
+  left: 0
+  width: 100%
+  z-index: 1000
+  transition: all 0.3s ease
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif
+  background: var(--navbar-bg)
+  backdrop-filter: blur(12px)
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05)
+
+  &.dark-mode
+    background: var(--navbar-bg)
+
+  &--scrolled
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1)
+
+  &__progress
+    position: absolute
+    bottom: -1px
+    left: 0
+    width: 100%
+    height: 2px
+    background: linear-gradient(90deg, #ff8e53 0%, #ff6b9d 50%, #c44569 100%)
+    transform-origin: left
+    transition: transform 0.3s ease-out
+    z-index: 10
+
+  &__container
+    display: flex
+    justify-content: space-between
+    align-items: center
+    max-width: 1200px
+    margin: 0 auto
+    padding: 1rem 2rem
+    height: 70px
+
+    @media (max-width: 856px)
+      padding: 1rem
+      display: flex
+      flex-direction: row
+      justify-content: flex-start
+
+      .navbar__logo
+        margin-right: auto
+
+      .navbar__links,
+      .navbar__hamburger
+        margin-right: 35px
+
+  &__logo
+    display: flex
+    align-items: center
+    z-index: 1001
+
+    &-link
+      font-size: 1.5rem
+      font-weight: 700
+      text-decoration: none
+      color: white
+      display: flex
+      align-items: center
+      transition: color 0.3s ease
+      position: relative
+      overflow: hidden
+
+    &-dev
+      color: var(--dev-color)
+
+  &__links
+    display: flex
+    align-items: center
+
+    @media (max-width: 856px)
+      position: fixed
+      top: 0
+      left: 0
+      width: 100%
+      height: 100vh
+      background: rgba(26, 26, 46, 0.98)
+      backdrop-filter: blur(12px)
+      flex-direction: column
+      justify-content: center
+      align-items: center
+      transform: translateY(-100%)
+      opacity: 0
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1)
+      z-index: 1000
+      pointer-events: none
+
+      &.navbar__links--open
+        transform: translateY(0)
+        opacity: 1
+        pointer-events: all
+        background: linear-gradient(to right, #151525, #13172a)
+
+  &__nav-items
+    display: flex
+    gap: 2rem
+
+    @media (max-width: 856px)
+      flex-direction: column
+      align-items: center
+      gap: 2.5rem
+
+  &__link
+    color: rgba(255, 255, 255, 0.8)
+    text-decoration: none
+    font-weight: 500
+    font-size: 1rem
+    position: relative
+    transition: color 0.3s ease
+    cursor: pointer
+
+    &:hover
+      color: white
+
+    &::after
+      content: ''
+      position: absolute
+      bottom: -4px
+      left: 0
+      width: 0%
+      height: 2px
+      background: #fff
+      transition: width 0.3s ease
+
+    &:hover::after
+      width: 100%
+
+    @media (max-width: 856px)
+      font-size: 1.5rem
+
+  &__actions
+    display: flex
+    align-items: center
+    gap: 1.5rem
+    position: relative
+    z-index: 1101
+
+    @media (max-width: 856px)
+      margin-right: 23px
+
+  &__theme-toggle
+    background: var(--theme-toggle-bg)
+    border: none
+    width: 40px
+    height: 40px
+    border-radius: 50%
+    display: flex
+    justify-content: center
+    align-items: center
+    cursor: pointer
+    color: white
+    font-size: 1.1rem
+    transition: all 0.3s ease
+    position: relative
+    z-index: 1102
+
+    &:hover
+      background: var(--theme-toggle-bg-hover)
+      transform: scale(1.1)
+
+  &__cta
+    background: var(--cta-bg)
+    color: white
+    border: none
+    border-radius: 50px
+    padding: 0.6rem 1.5rem
+    font-weight: 600
+    cursor: pointer
+    transition: all 0.3s ease
+
+    &:hover
+      transform: translateY(-2px)
+
+  &__cta--desktop
+    @media (max-width: 856px)
+      display: none
+
+  &__menu-cta-mobile
+    display: none
+
+    @media (max-width: 856px)
+      display: flex
+      justify-content: center
+      width: 100%
+      margin-top: 2.5rem
+
+  &__hamburger
+    display: none
+    background: none
+    border: none
+    width: 30px
+    height: 24px
+    position: relative
+    z-index: 1001
+    cursor: pointer
+
+    @media (max-width: 856px)
+      display: flex
+      flex-direction: column
+      justify-content: space-between
+
+  &__hamburger-line
+    width: 100%
+    height: 3px
+    background: white
+    border-radius: 3px
+    transition: all 0.3s ease
+    transform-origin: left center
+
+    &--open
+      &:nth-child(1)
+        transform: rotate(45deg) translate(5px, -3px)
+        width: 110%
+
+      &:nth-child(2)
+        opacity: 0
+
+      &:nth-child(3)
+        transform: rotate(-45deg) translate(5px, 3px)
+        width: 110%

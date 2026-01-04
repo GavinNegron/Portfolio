@@ -1,0 +1,219 @@
+:root
+  --bg: #161929
+  --text: #e2e2e2
+  --accent: #9d50bb
+  --accent2: #6e48aa
+  --gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)
+  --cta-bg: linear-gradient(90deg, #6e48aa 0%, #9d50bb 100%)
+  --section-header: #fff
+  --section-header-decoration: linear-gradient(90deg, #6e48aa 0%, #9d50bb 100%)
+  --section-tag: #b8b8b8
+  --section-description: #c9c9c9
+  --section-tech-group-title: #fff
+  --section-tech-group-title-underline: linear-gradient(90deg, #9d50bb 0%, rgba(157,80,187,0.5) 100%)
+  --primary-background-bg:  #222a44
+  --primary-background-bg-hover: #2b324d
+  --primary-border: rgba(255,255,255,0.1)
+  --primary-border-hover: rgba(255,255,255,0.2)
+  --inner-grid-opacity: 0.2
+  --email-notif-bg: #232332
+  --email-notif-color: #d0cfff
+
+html
+  scroll-behavior: smooth
+
+body
+  background: var(--gradient)
+  margin: 0
+  padding: 0
+  overflow-x: hidden
+  color: var(--text)
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif
+  transition: background 0.3s, color 0.3s
+
+::selection
+  background: var(--accent)
+  color: #fff
+  text-shadow: none
+
+::-moz-selection
+  background: var(--accent)
+  color: #fff
+  text-shadow: none
+
+#services, #projects, #tech
+  scroll-margin-top: 100px
+
+main
+  position: relative
+  padding-top: 70px
+  min-height: 100vh
+  justify-content: space-between
+  -webkit-font-smoothing: antialiased
+  -moz-osx-font-smoothing: grayscale
+  text-rendering: optimizeLegibility
+
+.landing-page__inner
+  max-width: 1200px
+  width: 100%
+  margin-left: auto
+  margin-right: auto
+  min-height: calc(100vh - 70px)
+  position: relative
+  overflow: hidden
+  padding: 0 40px
+
+  &::before
+    content: ''
+    position: absolute
+    top: 0
+    left: 0
+    right: 0
+    bottom: 0
+    background-image: url('/assets/grid.svg')
+    background-position: 100%
+    opacity: var(--inner-grid-opacity)
+    z-index: 0
+
+  .moving-border-left
+    position: absolute
+    top: 0
+    left: 0
+    bottom: 0
+    width: 2px
+    background-image: linear-gradient(to bottom, var(--accent2) 50%, transparent 50%)
+    background-size: 2px 20px
+    background-repeat: repeat-y
+    animation: moveBorder 1s linear infinite reverse
+    z-index: 1
+    pointer-events: none
+
+  .moving-border-right
+    position: absolute
+    top: 0
+    right: 0
+    bottom: 0
+    width: 2px
+    background-image: linear-gradient(to bottom, var(--accent) 50%, transparent 50%)
+    background-size: 2px 20px
+    background-repeat: repeat-y
+    animation: moveBorder 1s linear infinite
+    z-index: 1
+    pointer-events: none
+
+  > *
+    position: relative
+    z-index: 2
+
+  @media (max-width: 700px)
+    padding: 0 20px
+
+  @media (max-width: 480px)
+    padding: 0 32px
+
+  @media (max-width: 1225px)
+    .moving-border-left
+      left: 5px
+    .moving-border-right
+      right: 5px
+
+@keyframes moveBorder
+  0%
+    background-position: 0 0
+  100%
+    background-position: 0 20px
+
+section
+  backface-visibility: hidden
+  justify-content: space-between
+  align-items: center
+  display: flex
+  width: 100%
+  flex-direction: column
+  margin: 6rem 0
+
+  @media (min-width: 1024px)
+    margin: 5rem 0px
+
+  @media (max-width: 700px)
+    margin: 3rem 0
+
+.section
+  &__header
+    font-size: 2rem
+    font-weight: 700
+    margin-bottom: 2rem
+    align-self: flex-start
+    position: relative
+    color: var(--section-header)
+    display: flex
+    flex-direction: column
+    gap: 0.5rem
+
+    &-decoration
+      height: 4px
+      width: 60px
+      background: var(--section-header-decoration)
+      border-radius: 2px
+
+    @media (min-width: 700px)
+      font-size: 2.5rem
+
+.footer
+  color: #fff
+  flex-wrap: wrap
+  justify-content: space-between
+  gap: 15px 60px
+  padding: 20px
+  font-size: 14px
+  font-weight: 600
+  display: flex
+  border-top: solid 1px var(--primary-border)
+
+  a
+    color: #54a5cd
+
+  @media screen and ( max-width: 575px)
+    justify-content: center
+
+.email-copied-notification
+  background: var(--email-notif-bg)
+  color: var(--email-notif-color)
+  font-weight: 600
+  padding: 0.6em 1.5em
+  border-radius: 7px
+  font-size: 1.08em
+  box-shadow: 0 2px 16px #00000022
+  border: 1px solid var(--primary-border)
+  letter-spacing: 0.01em
+  text-align: center
+  min-width: 200px
+  max-width: 300px
+  pointer-events: none
+  z-index: 99
+  animation: emailNotifFade 4s
+
+  &--above-btn
+    position: absolute
+    margin-left: auto
+    margin-right: auto
+    bottom: 80px
+    white-space: nowrap
+    transform: none
+    z-index: 20
+    pointer-events: none
+    animation: emailNotifFade 4s
+
+@keyframes emailNotifFade
+  0%
+    opacity: 0
+    transform: translateY(-14px) scale(0.98)
+  10%
+    opacity: 1
+    transform: translateY(0)
+  90%
+    opacity: 1
+    transform: translateY(0)
+  100%
+    opacity: 0
+    transform: translateY(-12px) scale(1.01)

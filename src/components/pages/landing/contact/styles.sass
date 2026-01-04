@@ -1,0 +1,329 @@
+:root
+  --contact-submit: linear-gradient(135deg, #646cff 0%, #747bff 100%)
+  --primary-contact: #646cff
+  --contact-err: #ff6b6b
+
+.section-contact
+  position: relative
+  background: var(--bg-primary)
+
+  &__inner
+    max-width: 1200px
+    margin: 0 auto
+
+  &__content
+    display: grid
+    grid-template-columns: 1fr 1.2fr
+    gap: 3rem
+    align-items: start
+
+  &__info
+    display: flex
+    flex-direction: column
+    height: 100%
+
+    &-title
+      font-size: 1.8rem
+      font-weight: 700
+      margin-bottom: 0.75rem
+      color: #fff
+      line-height: 1.3
+      opacity: 0.95
+
+    &-description
+      font-size: 1.1rem
+      color: rgba(255, 255, 255, 0.8)
+      line-height: 1.6
+      margin-bottom: 2rem
+
+    &-stats
+      display: flex
+      flex-direction: row
+      gap: 1.5rem
+      margin-bottom: 2rem
+
+      &-item
+        flex: 1 1 0
+        background: rgba(255, 255, 255, 0.05)
+        border: 1px solid rgba(255, 255, 255, 0.1)
+        border-radius: 12px
+        padding: 1.5rem
+        text-align: center
+        backdrop-filter: blur(10px)
+        transition: all 0.3s ease
+
+        &:hover
+          background: rgba(255, 255, 255, 0.08)
+          transform: translateY(-2px)
+
+        &-number
+          font-size: 1.5rem
+          font-weight: 700
+          color: var(--primary-contact)
+          display: block
+          margin-bottom: 0.5rem
+
+        &-label
+          font-size: 0.85rem
+          color: rgba(255, 255, 255, 0.6)
+          text-transform: uppercase
+          letter-spacing: 0.5px
+
+    &-item
+      display: flex
+      align-items: center
+      gap: 1rem
+      color: rgba(255, 255, 255, 0.8)
+      font-size: 0.95rem
+      padding: 1rem
+      background: rgba(255, 255, 255, 0.03)
+      border: 1px solid rgba(255, 255, 255, 0.08)
+      border-radius: 8px
+      transition: all 0.3s ease
+
+      &:hover
+        background: rgba(255, 255, 255, 0.06)
+
+      &::before
+        content: ''
+        width: 8px
+        height: 8px
+        background: var(--primary-contact)
+        border-radius: 50%
+        flex-shrink: 0
+
+      &:nth-child(2)::before
+        background: #22c55e
+
+      &:nth-child(3)::before
+        background: #a855f7
+        animation: pulse 2s infinite
+
+    &-expectations
+      background: linear-gradient(135deg, rgba(100, 108, 255, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%)
+      border: 1px solid rgba(100, 108, 255, 0.2)
+      border-radius: 12px
+      padding: 1.5rem
+      margin-top: 1rem
+
+      &-title
+        font-size: 1rem
+        font-weight: 600
+        color: #fff
+        margin-bottom: 1rem
+        opacity: 0.9
+
+      &-list
+        display: flex
+        flex-direction: column
+        gap: 0.75rem
+
+      &-item
+        display: flex
+        align-items: center
+        gap: 0.75rem
+        font-size: 0.9rem
+        color: rgba(255, 255, 255, 0.8)
+
+        &::before
+          content: ''
+          width: 6px
+          height: 6px
+          background: var(--primary-contact)
+          border-radius: 50%
+          flex-shrink: 0
+
+  &__form-wrapper
+    background: rgba(255, 255, 255, 0.03)
+    border: 1px solid rgba(255, 255, 255, 0.1)
+    border-radius: 12px
+    padding: 2.5rem
+    backdrop-filter: blur(10px)
+    position: relative
+    overflow: hidden
+
+    &::before
+      content: ''
+      position: absolute
+      top: 0
+      left: 0
+      right: 0
+      height: 1px
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent)
+
+  &__form
+    &-row
+      display: grid
+      grid-template-columns: 1fr 1fr
+      gap: 1rem
+      margin-bottom: 1.5rem
+
+    &-group
+      display: flex
+      flex-direction: column
+      margin-bottom: 1.5rem
+
+    &-label
+      font-size: 0.9rem
+      font-weight: 500
+      color: rgba(255, 255, 255, 0.9)
+      margin-bottom: 0.5rem
+      display: flex
+      align-items: center
+      gap: 0.25rem
+
+    &-required
+      color: var(--contact-err)
+      font-size: 0.8rem
+
+    &-input, &-textarea
+      background: rgba(255, 255, 255, 0.05)
+      border: 1px solid rgba(255, 255, 255, 0.1)
+      border-radius: 8px
+      padding: 0.875rem 1rem
+      font-size: 0.95rem
+      color: #fff
+      transition: all 0.3s ease
+      font-family: inherit
+      outline: none
+
+      &::placeholder
+        color: rgba(255, 255, 255, 0.4)
+
+      &:focus
+        border-color: var(--primary-contact)
+        background: rgba(255, 255, 255, 0.08)
+        box-shadow: 0 0 0 1px var(--primary-contact)
+
+      &:disabled
+        opacity: 0.6
+        cursor: not-allowed
+
+      &--error
+        border-color: var(--contact-err)
+        background: rgba(255, 107, 107, 0.1)
+
+    &-textarea
+      resize: vertical
+      min-height: 120px
+      font-family: inherit
+
+    &-error
+      color: var(--contact-err)
+      font-size: 0.8rem
+      margin-top: 0.25rem
+      display: flex
+      align-items: center
+      gap: 0.25rem
+
+    &-actions
+      display: flex
+      justify-content: flex-end
+
+    &-submit
+      background: var(--contact-submit)
+      color: white
+      border: none
+      border-radius: 8px
+      padding: 0.875rem 2rem
+      font-size: 0.95rem
+      font-weight: 600
+      cursor: pointer
+      transition: all 0.3s ease
+      display: flex
+      align-items: center
+      gap: 0.5rem
+      position: relative
+      overflow: hidden
+
+      &::before
+        content: ''
+        position: absolute
+        top: 0
+        left: -100%
+        width: 100%
+        height: 100%
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent)
+        transition: left 0.6s ease
+
+      &:hover
+        transform: translateY(-2px)
+        box-shadow: 0 8px 25px rgba(100, 108, 255, 0.3)
+
+        &::before
+          left: 100%
+
+      &:active
+        transform: translateY(0)
+
+      &:disabled
+        opacity: 0.7
+        cursor: not-allowed
+        transform: none
+
+      &--loading
+        &:hover
+          transform: none
+
+    &-spinner
+      animation: spin 1s linear infinite
+
+    &-status
+      margin-top: 1rem
+      padding: 0.75rem 1rem
+      border-radius: 8px
+      display: flex
+      align-items: center
+      gap: 0.5rem
+      font-size: 0.9rem
+      font-weight: 500
+
+      &--success
+        background: rgba(34, 197, 94, 0.1)
+        color: #22c55e
+        border: 1px solid rgba(34, 197, 94, 0.2)
+
+      &--error
+        background: rgba(239, 68, 68, 0.1)
+        color: #ef4444
+        border: 1px solid rgba(239, 68, 68, 0.2)
+
+  @media (max-width: 968px)
+    &__content
+      grid-template-columns: 1fr
+      gap: 2.5rem
+
+    &__form-wrapper
+      order: 1
+
+  @media (max-width: 640px)
+    &__info
+      &-title
+        font-size: 1.5rem
+
+      &-expectations
+        padding: 1rem
+
+    &__form-wrapper
+      padding: 1.5rem
+
+    &__form
+      &-row
+        grid-template-columns: 1fr
+        gap: 0
+
+      &-submit
+        width: 100%
+        justify-content: center
+
+@keyframes spin
+  from
+    transform: rotate(0deg)
+  to
+    transform: rotate(360deg)
+
+@keyframes pulse
+  0%, 100%
+    opacity: 1
+  50%
+    opacity: 0.5
